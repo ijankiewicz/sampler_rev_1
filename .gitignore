@@ -1,0 +1,13 @@
+# KiCad
+*-backups/
+*.kicad_prl
+*.lck
+\#auto_saved_files\#
+_autosave-*
+fp-info-cache
+~*.lck
+# checks, local tool state
+.hwcheck/
+.claude/settings.local.json
+# secrets never live here
+.env*

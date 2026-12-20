@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "additionalDirectories": ["/home/igor/Public/kicad/ij-kicad-library"],
+    "deny": ["Read(//home/igor/Public/misc/component_manager/.env)", "Edit(//home/igor/Public/misc/component_manager/.env)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python3 /home/igor/Public/kicad/hw-agent-kit/hooks/hw_hooks.py pre" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "python3 /home/igor/Public/kicad/hw-agent-kit/hooks/hw_hooks.py post", "timeout": 300 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "python3 /home/igor/Public/kicad/hw-agent-kit/hooks/hw_hooks.py stop", "timeout": 600 }]
+      }
+    ]
+  }
+}
