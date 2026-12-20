@@ -38,8 +38,8 @@ Scope: the contract between all modules so that every board stays host-agnostic 
 
 ## 3. Mechanical rules (all modules)
 
-- Outline **50 × 50 mm max**; prefer **45 × 45 mm** if the reflow oven heats unevenly at the edges **[VERIFY with thermocouple]**.
-- 4 × M3 mounting holes on a common grid (44 × 44 mm for 50 mm boards, 39 × 39 mm for 45 mm boards — pick one grid for all modules before first layout).
+- Outline **50 × 50 mm** (decided 2026-12-20; the 45 mm option is dropped). D1 is the exception (Pi HAT format). Details: `module-template.md`.
+- 4 × M3 mounting holes on a common **44 × 44 mm** grid for all modules.
 - **SMT on top side only**; THT connectors inserted from top.
 - Audio, clock and power modules: **4 layers** (L2 solid GND). Panel/MIDI/jack tiles: 2 layers allowed.
 - Passives 0603 minimum; C0G in signal paths; thin-film resistors in gain/filter positions.
@@ -257,7 +257,7 @@ GPIO18–27 are reserved for audio. Produce a full Pi pin budget before designin
 3. A1 rev1 framer implementation (logic dividers vs. small programmable logic); A1 rev2 TDM framer and lane router.
 4. Isolator part selection and timing budget (section 4.2).
 5. Gain staging and reference levels per converter (section 9).
-6. Mounting grid and outline (45 vs 50 mm) after oven test.
+6. ~~Mounting grid and outline~~ - decided: 50 × 50 mm, 44 × 44 mm grid. Module template constraints (JLCPCB) in `module-template.md`, awaiting verification.
 7. Pi 5 GPIO budget (MIDI UARTs, SPI display, control GPIOs).
 
 ## 12. Sources
