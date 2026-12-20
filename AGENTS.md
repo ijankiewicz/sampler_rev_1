@@ -58,7 +58,13 @@ LT3045/LT3094 library parts wait for the datasheets.
 ## KiCad
 
 - CLI: `flatpak run --command=kicad-cli org.kicad.KiCad` (KiCad 10, flatpak: it cannot write to /tmp - write output inside the project).
-- Drawing sheet: `/home/igor/Public/kicad/igorjankiewicz_kicad_template/igorjankiewicz_kicad_tempate.kicad_wks`.
+- Project template: `/home/igor/Public/kicad/igorjankiewicz_kicad_template` (drawing sheet + fab notes). Every project uses its drawing sheet
+  through the KiCad path variable: `${IJ_TEMPLATE}/igorjankiewicz_kicad_tempate.kicad_wks` (schematic and PCB). Don't
+  point a project at another sheet or a machine path - `hwkit sync` resets it and the pre-commit hook
+  blocks it.
+- New KiCad project: `hwkit kicad <NAME> [--layers 2|4|6] [--size 50x50] [--title "..."]` creates
+  `hardware/<NAME>/` with the sheet, a filled title block (title, project, designer, date, rev), the fab
+  notes on User.Comments and the board outline. Never create projects by hand or copy an old one.
 - Checks: `hwkit check` (ERC on every project under `hardware/`, DRC + schematic parity once a PCB
   exists; JSON reports in `.hwcheck/`).
 
