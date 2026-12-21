@@ -1,0 +1,18 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3b5fbcae-ce44-4180-b0e4-dc6fe7bcb20b")
+	(paper "A4")
+	(title_block
+		(title "Sampler rev1 - A5 ADC")
+		(date "2026-12-20")
+		(rev "1")
+		(comment 1 "sampler_rev1")
+		(comment 2 "Igor Jankiewicz")
+	)
+	(lib_symbols)
+	(text "AK5572, I2C 0x11 (CAD1/CAD0 = 0/1), differential driver / anti-alias filter." (exclude_from_sim no) (at 20.32 25.4 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "3cdf7d54-4ba0-4c3e-8063-d7f4b2730bea"))
+	(text "In: PRE_CH1+/-, PRE_CH2+/-. Clocks PB_MCLK, PB_BCLK, PB_LRCK; data out PB_DATA0; PB_nRESET, SDA, SCL." (exclude_from_sim no) (at 20.32 29.209999999999997 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "d5d5fb7a-24aa-43b7-800e-bab1de33f6d3"))
+	(embedded_fonts no)
+)

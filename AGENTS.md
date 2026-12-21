@@ -6,7 +6,12 @@ Gemini / Antigravity through GEMINI.md, Codex directly).
 ## This board
 
 MPC1000/2500-class sampler built from ~50x50 mm modules. **Sound quality comes first.**
-Interface contract (host link, audio port, power bus, analog link, I2C map): `constraints/interface-spec.md`.
+Interface contract (host link, audio port, power bus, analog link, I2C map): `constraints/interface-spec.md`;
+connector pinouts for the later split into modules: `constraints/interfaces.toml`. Fab/board rules:
+`constraints/module-template.md`.
+**Stage 1 (decided 2026-12-20): everything on one board** - `hardware/sampler_rev1.kicad_pro`, one page per
+module, pages joined by the interface-spec net names (see `hardware/README.md`). Keep every page
+self-contained so it can later be split into a 50x50 module.
 
 Rules:
 - Every module stays host-agnostic. Raspberry Pi 5 is only the prototype host (final CPU open:
@@ -16,7 +21,7 @@ Rules:
   where rev1 uses I2S only.
 - A1 is the single audio clock master (NDK NZ2520SDA XO, 24.576 / 22.5792 MHz); the host and all
   converters are clock slaves; digital isolators sit on the D1 host adapter.
-- Modules <= 50x50 mm, single-sided SMT, self-assembled with a reflow oven; 4 layers for audio modules.
+- Stage 2 modules <= 50x50 mm (stage 1: one board), single-sided SMT, self-assembled with a reflow oven; 4 layers for audio modules.
 - Audio path: thin-film 0.1 % resistors where matching/CMRR matters, C0G caps; X7R/X5R only for
   decoupling and bulk, never in the signal path; coupling caps film or electrolytic.
 - Pi HAT: >= 8 mm above the Pi (8.5 mm socket), gold contacts only.
@@ -65,6 +70,13 @@ LT3045/LT3094 library parts wait for the datasheets.
 - New KiCad project: `hwkit kicad <NAME> [--layers 2|4|6] [--size 50x50] [--title "..."]` creates
   `hardware/<NAME>/` with the sheet, a filled title block (title, project, designer, date, rev), the fab
   notes on User.Comments and the board outline. Never create projects by hand or copy an old one.
+- Multi-module boards: `constraints/interfaces.toml` is the contract for every module-to-module connector.
+  `hwkit iface` creates the module projects it lists and regenerates each `interfaces.kicad_sch`
+  (never edit that sheet - change the contract and rerun). The module's circuits connect to the
+  interface nets by the same names (global labels / power symbols). When a module's regulator drives a
+  rail, add the rail to the module's `driven` list and rerun (removes its PWR_FLAG).
+- Drawing schematics (pages, block diagram, scripts): follow the `schematic-drawing` skill - a living
+  style guide; record every style decision the user makes there.
 - Checks: `hwkit check` (ERC on every project under `hardware/`, DRC + schematic parity once a PCB
   exists; JSON reports in `.hwcheck/`).
 
@@ -79,7 +91,8 @@ LT3045/LT3094 library parts wait for the datasheets.
 - Claude Code hooks (`.claude/settings.json`): API-key file blocked; editing a committed library
   footprint asks the user first; the library check runs after every library edit; at the end of a turn
   the library check and ERC run, and the turn is sent back once if ERC errors went up.
-- git pre-commit (every tool): no env files or keys; ERC/DRC errors block the commit
+- git pre-commit (every tool): no env files or keys; interface pins must match the contract;
+  ERC/DRC errors block the commit
   (`git commit --no-verify` for a work-in-progress commit - only when the user asks).
 
 ## Working rules

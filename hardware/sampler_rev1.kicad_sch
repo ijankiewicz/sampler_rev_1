@@ -1,0 +1,218 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "e10c72ea-f294-4b7a-bea9-bc56a51cf60e")
+	(paper "A4")
+	(title_block
+		(title "Sampler rev1 - stage 1 (single board)")
+		(date "2026-12-20")
+		(rev "1")
+		(comment 1 "sampler_rev1")
+		(comment 2 "Igor Jankiewicz")
+	)
+	(lib_symbols)
+	(text "Signal flow: Pi 5 -> D1 (isolators) -> A1 (clock master) -> A2 DAC -> A4 headphones;"
+		(exclude_from_sim no)
+		(at 22.86 119.38 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "502fa30a-3dd2-47a8-887a-ce5efb8eb1a9")
+	)
+	(text "Stage 1: all rev1 modules on one board, one page each. Pages connect by net name (global labels,"
+		(exclude_from_sim no)
+		(at 22.86 111.76 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9458fff-8d47-45c5-972b-7d5205712a48")
+	)
+	(text "inputs -> A6 preamp -> A5 ADC -> A1 -> D1 -> Pi. P2 feeds every page."
+		(exclude_from_sim no)
+		(at 22.86 123.19 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "d3229fbc-5d82-4383-bbb8-90be08220689")
+	)
+	(text "power symbols) using the interface-spec names, so the board can later be split into 50x50 modules."
+		(exclude_from_sim no)
+		(at 22.86 115.57 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "f5ee4215-9ab5-466d-bc64-5e7eb4fcf734")
+	)
+	(sheet
+		(at 22.86 27.94) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "14c93197-6d87-4b89-93ec-f3ad99afad78")
+		(property "Sheetname" "P2 Power" (at 22.86 38.1 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "p2_power.kicad_sch" (at 22.86 38.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 48.26) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "273554e9-5085-4415-9326-a4e315d74bce")
+		(property "Sheetname" "A1 Clock and audio hub" (at 22.86 58.42 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "a1_clock.kicad_sch" (at 22.86 59.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 68.58) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "38e84b4c-2547-410b-ba76-9ac2e5d59125")
+		(property "Sheetname" "A4 Headphone amp" (at 22.86 78.74 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "a4_headphone.kicad_sch" (at 22.86 79.58 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 88.9) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "800c3bbe-021e-493b-80fd-5d4de7f1c2df")
+		(property "Sheetname" "A5 ADC" (at 22.86 99.06 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "a5_adc.kicad_sch" (at 22.86 99.9 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 78.74) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "96eeb2ee-a7ec-4cd5-8a7b-743154aa92ed")
+		(property "Sheetname" "A6 Input preamp" (at 22.86 88.9 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "a6_preamp.kicad_sch" (at 22.86 89.74 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 38.1) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c1068a32-ba59-4ad2-8dfd-1f9410d00859")
+		(property "Sheetname" "D1 Host adapter" (at 22.86 48.26 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "d1_host.kicad_sch" (at 22.86 49.1 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 22.86 58.42) (size 160.02 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		
+		(stroke (width 0.1524) (type solid) (color 0 0 0 1))
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f4c5ab66-5e35-44bf-9c92-f1424efd340f")
+		(property "Sheetname" "A2 Main DAC" (at 22.86 68.58 0) (show_name no) (do_not_autoplace no) (effects (font (size 8 8) (color 0 0 0 1)) (justify left bottom)))
+		(property "Sheetfile" "a2_dac.kicad_sch" (at 22.86 69.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances
+			(project "sampler_rev1"
+				(path "/e10c72ea-f294-4b7a-bea9-bc56a51cf60e"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

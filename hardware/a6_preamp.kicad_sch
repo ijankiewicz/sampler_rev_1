@@ -1,0 +1,18 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6ce6c48d-0fff-4ddf-9210-0c33cf4abf2e")
+	(paper "A4")
+	(title_block
+		(title "Sampler rev1 - A6 Input preamp")
+		(date "2026-12-20")
+		(rev "1")
+		(comment 1 "sampler_rev1")
+		(comment 2 "Igor Jankiewicz")
+	)
+	(lib_symbols)
+	(text "Line / instrument / mic preamp (THAT1512), pad, clip LEDs, direct-monitor feed." (exclude_from_sim no) (at 20.32 25.4 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "f67bee5f-4b73-4dda-8d18-e1bf671655aa"))
+	(text "Out, balanced, to A5: PRE_CH1+, PRE_CH1-, PRE_CH2+, PRE_CH2-. To A4: PRE_AUX." (exclude_from_sim no) (at 20.32 29.209999999999997 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "c0c6e049-f80e-4003-abe4-400198667f22"))
+	(embedded_fonts no)
+)

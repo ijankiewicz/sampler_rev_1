@@ -1,0 +1,95 @@
+# Machine-readable interface contract - the single source for every module-to-module connector.
+# interface-spec.md explains the why; this file is what the tools use:
+#   hwkit iface   creates the module projects listed below (none in stage 1 - see the end of the file) and (re)generates hardware/<module>/interfaces.kicad_sch
+#   hwkit check   + pre-commit: every connector's pin -> net must match this file (netlist check)
+# Change a pinout here, run `hwkit iface`, never edit interfaces.kicad_sch by hand.
+#
+# pins: net per pin, in pin order (pin 1 first).
+# Net names: rails and GND are power symbols (global). Other signals are global labels named
+# <prefix><signal>; signals listed in `bus` are shared by every port and never get a prefix.
+
+# ---------------------------------------------------------------- interfaces
+
+[interface.power_bus]                       # spec section 8
+title = "Power bus 2x8"
+part = "Connector_THT/61201621621"          # ij_db table/MPN (Wurth WR-BHD box header)
+power = ["-16V_A", "+16V_A", "+7V_A", "+5V_D", "GND"]
+bus = ["nMUTE", "PGOOD"]
+pins = [                          # pin 1, 2, 3 ... (odd = row 1, even = row 2)
+  "-16V_A", "-16V_A",             # 1, 2
+  "GND", "GND",                   # 3, 4
+  "GND", "GND",                   # 5, 6
+  "+16V_A", "+16V_A",             # 7, 8
+  "+7V_A", "+7V_A",               # 9, 10
+  "+5V_D", "+5V_D",               # 11, 12
+  "GND", "GND",                   # 13, 14
+  "nMUTE", "PGOOD",               # 15, 16
+]
+
+[interface.audio_port]                      # spec section 5 - A1 -> converter module, point to point
+title = "Audio port 2x10"
+part = "Connector_THT/61202021621"
+power = ["GND"]
+bus = ["SDA", "SCL"]
+pins = [                          # pin 1, 2, 3 ... (odd = row 1, even = row 2)
+  "MCLK", "GND",                  # 1, 2
+  "BCLK", "GND",                  # 3, 4
+  "LRCK", "GND",                  # 5, 6
+  "DATA0", "GND",                 # 7, 8
+  "DATA1", "GND",                 # 9, 10
+  "DATA2", "GND",                 # 11, 12
+  "DATA3", "GND",                 # 13, 14
+  "SDA", "GND",                   # 15, 16
+  "SCL", "GND",                   # 17, 18
+  "nRESET", "GND",                # 19, 20
+]
+
+[interface.host_link]                       # spec section 4 - D1 (isolated side) <-> A1
+title = "Host link 2x13"
+part = "Connector_THT/61202621621"
+power = ["+3V3_ISO", "GND"]
+bus = ["SDA", "SCL"]
+pins = [                          # pin 1, 2, 3 ... (odd = row 1, even = row 2)
+  "BCLK", "GND",                  # 1, 2
+  "LRCK", "GND",                  # 3, 4
+  "MCLK_HOST", "GND",             # 5, 6
+  "OUT0", "GND",                  # 7, 8
+  "OUT1", "GND",                  # 9, 10
+  "OUT2", "GND",                  # 11, 12
+  "OUT3", "GND",                  # 13, 14
+  "IN0", "GND",                   # 15, 16
+  "IN1", "GND",                   # 17, 18
+  "IN2", "GND",                   # 19, 20
+  "IN3", "GND",                   # 21, 22
+  "SDA", "GND",                   # 23, 24
+  "SCL", "+3V3_ISO",              # 25, 26
+]
+
+[interface.analog_link]                     # spec section 9 - balanced
+title = "Analog link 2x5"
+part = "Connector_THT/61201021621"
+power = ["GND"]
+bus = []
+pins = [                          # pin 1, 2, 3 ... (odd = row 1, even = row 2)
+  "CH1+", "CH1-",                 # 1, 2
+  "GND", "GND",                   # 3, 4
+  "CH2+", "CH2-",                 # 5, 6
+  "GND", "GND",                   # 7, 8
+  "AUX", "GND",                   # 9, 10
+]
+
+# ---------------------------------------------------------------- modules
+# Stage 1 (decided 2026-12-20): every module is a page of ONE board (hardware/sampler_rev1.kicad_pro), so no
+# module is listed here and `hwkit iface` / the contract check have nothing to do. The connector pinouts above
+# stay the contract for stage 2, when the board is split into 50x50 modules. Format of a module entry:
+#
+# [module.A2_dac]
+# title = "A2 main DAC (AK4493S)"
+# layers = 4
+# size = "50x50"
+# driven = []                 # rails a regulator on this module drives (others get a PWR_FLAG)
+# connectors = [
+#   { iface = "power_bus", port = "PWR" },
+#   { iface = "audio_port", port = "IN" },
+#   { iface = "analog_link", port = "OUT", prefix = "OUT_" },
+# ]

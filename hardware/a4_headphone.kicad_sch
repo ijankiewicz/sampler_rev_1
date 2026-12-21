@@ -1,0 +1,18 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "22798430-a564-4fa5-b37b-05e19f47b38d")
+	(paper "A4")
+	(title_block
+		(title "Sampler rev1 - A4 Headphone amp")
+		(date "2026-12-20")
+		(rev "1")
+		(comment 1 "sampler_rev1")
+		(comment 2 "Igor Jankiewicz")
+	)
+	(lib_symbols)
+	(text "Headphone amp (open: TPA6120A2 vs OPA827 + LMH6321), volume, direct-monitor blend, protection relay." (exclude_from_sim no) (at 20.32 25.4 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "eeefee56-6d47-4507-816c-a179cd15847a"))
+	(text "In: DAC_CH1+/-, DAC_CH2+/- (main mix), PRE_AUX (direct monitor). Relay open while nMUTE is low." (exclude_from_sim no) (at 20.32 29.209999999999997 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "30f88c98-2ca8-45af-9897-8153731e6eee"))
+	(embedded_fonts no)
+)

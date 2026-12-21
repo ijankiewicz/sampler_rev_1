@@ -1,0 +1,22 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f3eafe81-5767-4149-9d54-6a9d83fde2dc")
+	(paper "A4")
+	(title_block
+		(title "Sampler rev1 - P2 Power")
+		(date "2026-12-20")
+		(rev "1")
+		(comment 1 "sampler_rev1")
+		(comment 2 "Igor Jankiewicz")
+	)
+	(lib_symbols
+
+	)
+	(text "Bench supply in, pre-regulation, nMUTE / PGOOD (spec section 8)." (exclude_from_sim no) (at 20.32 25.4 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "46b77650-56dd-40ab-a8bf-926ac24b618a"))
+	(text "Drives the rails (power symbols): +16V_A, -16V_A, +7V_A, +5V_D, GND." (exclude_from_sim no) (at 20.32 29.209999999999997 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "307acee2-fcc9-42ba-8994-44204bbcce07"))
+	(text "nMUTE: open drain, wired-OR, low during power-up/down. PGOOD." (exclude_from_sim no) (at 20.32 33.019999999999996 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "e0e2ece3-a320-44e0-a4c3-620fc7442bfd"))
+	(text "TEMPORARY: rails P2 will drive. Remove each PWR_FLAG when its regulator is drawn." (exclude_from_sim no) (at 25.4 53.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7853afa6-aaca-4a97-9c85-0c5ac52f844e"))
+	(embedded_fonts no)
+)
